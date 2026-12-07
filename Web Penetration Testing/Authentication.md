@@ -12,7 +12,9 @@
     To view the error message or any msg in intruder results: 
     1) in intruder click settings on the right menu, 
     2) go to **Grep-Extract** and click **Add**
-    3) *****
+    3) Click **Fetch Response**
+    4) Highlight what you want to show and click OK
+    5) Look for a typo or a different error message when the attack is done
 
 <span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass:</span>
 - `X-Forwarded-For: <ip>` header, rotate the value every request — many apps trust this for the "real" client IP instead of the TCP source, bypassing IP-based lockout
