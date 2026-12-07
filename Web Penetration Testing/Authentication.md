@@ -5,9 +5,11 @@
 ## <span style="color:rgb(255, 0, 0)">Password-Based Login</span>
 
 <span style="color:rgb(232, 150, 150)">Username enumeration:</span>
-- Diff responses in Burp Comparer — valid vs invalid usernames often differ by a byte, a word, or the status code (200 vs 302) even when the error text looks identical
-- Timing: if the backend hashes the password only for valid usernames, valid-username requests are measurably slower — fire several requests per username and average it out
-- Lockout messages leak validity — an account that never existed can never get "locked out," so a lockout response after N attempts confirms the username is real
+- `Error messages`: When you enter a valid username but an incorrect password, or on registration forms when you enter a username that is already taken
+- `Diff responses in Burp Comparer` — valid vs invalid usernames often differ by a byte or a word in the error msg
+- `The status code (200 vs 302)` even when the error text looks identical
+- `Timing`: if the backend hashes the password only for valid usernames, valid-username requests are measurably slower — fire several requests per username and average it out
+- `Lockout messages leak validity` — an account that never existed can never get "locked out," so a lockout response after N attempts confirms the username is real
 
 <span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass:</span>
 - `X-Forwarded-For: <ip>` header, rotate the value every request — many apps trust this for the "real" client IP instead of the TCP source, bypassing IP-based lockout
