@@ -9,6 +9,10 @@
 - **Status code diff**: valid username may return 200 where invalid returns 302 (or vice versa) — check the `Status` column too, length can match while status doesn't
 - **Timing diff**: valid usernames respond slower — add `Response received`/`Response completed` columns (not shown by default), average multiple requests per username to cut noise
 - **Error message:** it might say "Incorrect username" and change to "Incorrect password" if the username is right
+    To view the error message or any msg in intruder results: 
+    1) in intruder click settings on the right menu, 
+    2) go to **Grep-Extract** and click **Add**
+    3) *****
 
 <span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass:</span>
 - `X-Forwarded-For: <ip>` header, rotate the value every request — many apps trust this for the "real" client IP instead of the TCP source, bypassing IP-based lockout
