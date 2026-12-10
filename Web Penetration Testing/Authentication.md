@@ -7,7 +7,7 @@
 <span style="color:rgb(232, 150, 150)">Username enumeration:</span>
 - **Length/content diff**: valid vs invalid usernames can differ by a byte or word even if the error text looks the same — sort Intruder's `Length` column for the outlier
 - **Status code diff**: valid username may return 200 where invalid returns 302 (or vice versa) — check the `Status` column too, length can match while status doesn't
-- **Timing diff**: valid usernames respond slower, (and use long passwords)
+- **Timing diff**: valid usernames respond slower (Response recieved column), and use long passwords
 - **Error message:** it might say "Incorrect username" and change to "Incorrect password" if the username is right
     To view the error message or any msg in intruder results: 
     1) in intruder click settings on the right menu, 
@@ -19,6 +19,7 @@
 <span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass:</span>
 - `X-Forwarded-For: <ip>` header, rotate the value every request or few requests— many apps trust this for the "real" client IP instead of the TCP source, bypassing IP-based lockout
 - If lockout only counts *consecutive* failures per account, keep resetting the counter (Pitchfork: payload 1 = usernames / payload 2 = numbers list (for X-Forwarded-For))
+    ![[Pasted image 20261210031921.png]]
 - Check if the param accepts an array/JSON list — some backends iterate server-side, letting you test many passwords in **one** request and dodge per-request limits entirely:
 ```
 POST /login HTTP/2
