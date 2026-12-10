@@ -7,7 +7,7 @@
 <span style="color:rgb(232, 150, 150)">Username enumeration:</span>
 - **Length/content diff**: valid vs invalid usernames can differ by a byte or word even if the error text looks the same — sort Intruder's `Length` column for the outlier
 - **Status code diff**: valid username may return 200 where invalid returns 302 (or vice versa) — check the `Status` column too, length can match while status doesn't
-- **Timing diff**: valid usernames respond slower (Response recieved column), and use long passwords
+- **Timing diff**: valid usernames respond slower (Response recieved column), and use LONG passwords
 - **Error message:** it might say "Incorrect username" and change to "Incorrect password" if the username is right
     To view the error message or any msg in intruder results: 
     1) in intruder click settings on the right menu, 
