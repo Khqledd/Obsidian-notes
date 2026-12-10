@@ -17,7 +17,7 @@
     5) Look for a typo or a different error message when the attack is done
 
 <span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass:</span>
-- `X-Forwarded-For: <ip>` header, rotate the value every request — many apps trust this for the "real" client IP instead of the TCP source, bypassing IP-based lockout
+- `X-Forwarded-For: <ip>` header, rotate the value every request or few requests— many apps trust this for the "real" client IP instead of the TCP source, bypassing IP-based lockout
 - If lockout only counts *consecutive* failures per account, interleave one correct login between each guess to keep resetting the counter (Pitchfork: payload 1 = guesses, payload 2 = alternating real-password/null)
 - Check if the param accepts an array/JSON list — some backends iterate server-side, letting you test many passwords in **one** request and dodge per-request limits entirely:
 ```
