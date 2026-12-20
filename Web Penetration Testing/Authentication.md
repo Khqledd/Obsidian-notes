@@ -18,7 +18,7 @@
 
 <span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass:</span>
 - `X-Forwarded-For: <ip>` header, rotate the value every request or few requests— many apps trust this for the "real" client IP, bypassing IP-based lockout
-- If lockout only counts *consecutive* failures per account, keep resetting the counter (Pitchfork: payload 1 = usernames / payload 2 = numbers list (for X-Forwarded-For))
+- If lockout only counts *consecutive* failures per account, keep resetting the counter (Pitchfork: <span style="color:rgb(152, 226, 185)">payload 1 = usernames</span> / <span style="color:rgb(152, 226, 185)">payload 2 = numbers list (for X-Forwarded-For)</span>
     ![[Pasted image 20261210031921.png]]
 
 - Check if the param accepts an array/JSON list — some backends iterate server-side, letting you test many passwords in **one** request and dodge per-request limits entirely:
