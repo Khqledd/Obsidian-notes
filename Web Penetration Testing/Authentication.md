@@ -21,8 +21,8 @@
 - If lockout only counts *consecutive* failures per account, keep resetting the counter (Pitchfork: <span style="color:rgb(152, 226, 185)">payload 1 = usernames</span> / <span style="color:rgb(152, 226, 185)">payload 2 = numbers list (for X-Forwarded-For)</span>
     ![[Pasted image 20261210031921.png]]
 
-Brute-force / rate-limit bypass by correct login to reset the limit:
-
+<span style="color:rgb(232, 150, 150)">Brute-force / rate-limit bypass by correct login to reset the limit:</span>
+     ![[Pasted image 20261220232439.png]]
 
 
 - Check if the param accepts an array/JSON list — some backends iterate server-side, letting you test many passwords in **one** request and dodge per-request limits entirely:
