@@ -57,10 +57,10 @@ for timeline explorer
 **STABALIZE A REVERSE SHELL**: `python3 -c 'import pty; pty.spawn("/bin/bash")'`
 
 
-<span style="color:rgb(255, 255, 0)">Replace Magic bytes</span>: ```printf '\x52\x49\x46\x46' | dd of="Decimal Breadcrumbs .wav" bs=1 seek=0 conv=notrunc```
+<span style="color:rgb(255, 255, 0)">Replace Magic bytes</span>: `printf '\x52\x49\x46\x46' | dd of="Decimal Breadcrumbs .wav" bs=1 seek=0 conv=notrunc`
 
 
-<span style="color:rgb(255, 255, 0)">Skip certain bytes or corrupted header</span>: ```dd if="Decimal Breadcrumbs .wav" of=raw.bin bs=1 skip=7```
+<span style="color:rgb(255, 255, 0)">Skip certain bytes or corrupted header</span>: `dd if="Decimal Breadcrumbs .wav" of=raw.bin bs=1 skip=7`
      The command copies everything after the first 7 bytes of the file into `raw.bin`. `bs=1` makes it work one byte at a time, which is slow on large files. `tail -c +8 "Decimal Breadcrumbs .wav" > raw.bin` does the same thing faster.
 
 
@@ -71,3 +71,4 @@ ffmpeg -f s16le -ar 44100 -ac 2 -i raw.bin rebuilt.wav
 - `-f s16le` means signed 16-bit little-endian PCM.
 - `-ar 44100` sets a sample rate of 44.1 kHz.
 - `-ac 2` means two channels (stereo).
+then `ffplay rebuilt.wav`
