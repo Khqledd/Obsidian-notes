@@ -55,3 +55,9 @@ for timeline explorer
 ```
 
 **STABALIZE A REVERSE SHELL**: `python3 -c 'import pty; pty.spawn("/bin/bash")'`
+
+
+Replace Magic bytes: ```printf '\x52\x49\x46\x46' | dd of="Decimal Breadcrumbs .wav" bs=1 seek=0 conv=notrunc```
+
+Skip certain bytes or corrupted header: ```dd if="Decimal Breadcrumbs .wav" of=raw.bin bs=1 skip=7```
+     The command copies everything after the first 7 bytes of the file into `raw.bin`. `bs=1` makes it work one byte at a time, which is slow on large files. `tail -c +8 "Decimal Breadcrumbs .wav" > raw.bin` does the same thing faster.
